@@ -20,6 +20,9 @@ directory under `/tmp` keeps generated results out of Git.
 - Edit `github-fixture.json` to change the default issue or the list of
   contribution opportunities. You can use `--cases` and `--fixture` to run
   with separate copies of either file.
+- Put case-specific files in `fixtures/<case-id>/` to include them in that
+  case's checkout. For example, the `local-bug-audit` fixture lives in
+  `fixtures/local-bug-audit/`, where you can run its reproduction command.
 - Edit the checkout's `AGENTS.md` to test different policy wording. The runner
   uses the current working copy, including uncommitted edits. Each case starts
   in a fresh disposable Git checkout and uses the fixture for GitHub data.

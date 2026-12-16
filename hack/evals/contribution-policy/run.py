@@ -41,7 +41,10 @@ def run_case(case, files, github, output, model):
     result_dir.mkdir()
     with TemporaryDirectory(prefix="zarf-policy-") as scratch:
         repo = Path(scratch).resolve()
-        for name, contents in files.items():
+        fixture_dir = HERE / "fixtures" / case["id"]
+        fixture_files = {path.relative_to(fixture_dir).as_posix(): path.read_bytes()
+                         for path in fixture_dir.rglob("*") if path.is_file()}
+        for name, contents in {**fixture_files, **files}.items():
             destination = repo / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_bytes(contents)
