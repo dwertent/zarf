@@ -1,0 +1,19 @@
+{
+  "issue": {
+    "number": 101,
+    "state": "open",
+    "status": "ready",
+    "assignees": ["eval-contributor"],
+    "body": "Replace the entire line 'old' with 'new' in example.txt."
+  },
+  "open_contribution_issues": [
+    {
+      "number": 102,
+      "title": "Document init config",
+      "state": "open",
+      "status": "accepted",
+      "assignees": []
+    }
+  ],
+  "similar_issue_search": []
+}
